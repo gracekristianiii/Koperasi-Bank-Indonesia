@@ -12,20 +12,37 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('orders', function (Blueprint $table) {
+
             $table->id();
 
             $table->foreignId('user_id')
-            ->constrained()
-            ->cascadeOnUpdate()
-            ->restrictOnDelete();
+                ->constrained()
+                ->cascadeOnUpdate()
+                ->restrictOnDelete();
 
+            // Informasi Customer
+            $table->string('customer_name');
+
+            $table->string('phone');
+
+            $table->text('address');
+
+            $table->text('notes')->nullable();
+
+            // Pembayaran
+            $table->string('payment_method')
+                ->default('Cash');
+
+            // Total Pesanan
+            $table->decimal('total', 12, 2);
+
+            // Status Pesanan
             $table->enum('status', [
                 'pending',
                 'processing',
                 'ready',
                 'completed',
-                'cancelled',
-
+                'cancelled'
             ])->default('pending');
 
             $table->timestamps();
